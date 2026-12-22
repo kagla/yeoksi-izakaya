@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>늦은등</title>
+<meta name="description" content="골목 끝 2층 나무집에서 꼬치를 굽는 이자카야, 늦은등입니다. 다찌석, 다다미방, 벚나무 평상이 있습니다.">
+<meta name="theme-color" content="#0c211e">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dokdo&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 사진을 보여준다.
+try { if (document.createElement('canvas').getContext('webgl2') && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('d3'); } catch (e) {}
+</script>
+</head>
+<body>
+<!-- 소식 가운데 상태가 "맨 위"인 글의 제목이 여기 나옵니다. -->
+<a class="notice" id="notice" href="#news" hidden></a>
+<div class="lane">
+<header><div class="w"><a class="logo" href="#top">늦은등</a><nav aria-label="주요 메뉴"><a href="#seats">자리</a><a href="#menu">차림표</a><a href="#news">소식</a><a href="#ask">예약</a></nav></div></header>
+<main id="top">
+
+<!-- 첫 화면: 안주 이름은 엑셀 파일의 사진 번호 1~4를 따라갑니다. 자리 이름과 설명은 app.js 의 SEATS 에 있습니다. -->
+<div class="stage">
+  <div class="view"><img src="lane.jpg" alt="벚꽃이 핀 밤 골목의 목조 2층 가게. 붉은 등 아래 다찌석에 손님이 앉아 있고 2층 다다미방에 불이 켜져 있다"><canvas id="cv" role="img" aria-label="밤 골목 이자카야의 3D 장면. 자리를 고르면 그 자리로 다가가고, 안주를 고르면 상이 바뀝니다. 끌어서 둘러볼 수 있습니다"></canvas></div>
+  <div class="over">
+    <h1><span>골목 끝</span> <span>붉은 등 하나</span></h1>
+    <div class="panel">
+      <div class="now" aria-live="polite"><h2 id="nm"></h2><p id="tx"></p></div>
+      <div class="slats"><div role="group" aria-label="자리 고르기" id="ps"></div><div role="group" aria-label="안주 고르기" id="pd"></div></div>
+      <button class="b" type="button" id="take">자리 예약하기</button>
+    </div>
+  </div>
+</div>
+</main></div>
+
+<section class="w info"><dl><div><dt>여는 시간</dt><dd>오후 5시부터 새벽 1시</dd></div><div><dt>마지막 주문</dt><dd>밤 12시 10분</dd></div><div><dt>쉬는 날</dt><dd>일요일</dd></div><div><dt>주소</dt><dd>예시시 안골목 7</dd></div><div><dt>전화</dt><dd>000-000-0000</dd></div></dl></section>
+
+<!-- 자리 사진: src 의 3D 장면에서 찍은 그림입니다. 실제 가게 사진으로 바꾸세요. -->
+<section class="seats" id="seats"><div class="w"><h2>어디에 앉으실래요</h2><ul>
+<li><img src="bar.jpg" alt="" loading="lazy" width="900" height="620"><div><h3>다찌석</h3><p class="f">여덟 자리, 한두 분</p><p>숯불 바로 앞입니다. 굽는 대로 하나씩 놓아 드립니다. 옷에 연기 냄새가 조금 밸 수 있습니다.</p><button class="t" type="button" data-seat="bar">이 자리로 예약하기</button></div></li>
+<li><img src="room.jpg" alt="" loading="lazy" width="900" height="620"><div><h3>다다미방</h3><p class="f">한 방, 네 분에서 여섯 분</p><p>2층입니다. 신발을 벗고 계단을 열두 칸 올라갑니다. 계단이 불편하시면 1층 자리를 잡아 드립니다.</p><button class="t" type="button" data-seat="room">이 자리로 예약하기</button></div></li>
+<li><img src="tree.jpg" alt="" loading="lazy" width="900" height="620"><div><h3>벚나무 평상</h3><p class="f">두 자리, 자리마다 네 분</p><p>꽃은 4월 첫 주에 핍니다. 옆집이 가까워 밤 10시에 접고 안쪽 자리로 옮겨 드립니다.</p><button class="t" type="button" data-seat="tree">이 자리로 예약하기</button></div></li>
+</ul></div></section>
+
+<!-- 차림표: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. -->
+<section class="menu" id="menu"><div class="w"><div class="head"><h2>오늘의 차림표</h2><p>첫 안주는 15분 안에 나옵니다. 자릿세와 기본 안줏값은 받지 않습니다.</p></div><div class="lists" id="lists"><div><h3>숯불</h3><ul><li data-n=1><b>꼬치 모둠</b><span class="p">17,000원</span><span class="d">닭다리살, 대파와 닭, 피망, 방울토마토까지 다섯 꼬치. 양념과 소금 가운데 고르세요.</span></li><li><b>닭다리살 꼬치</b><span class="p">7,000원</span><span class="d">두 꼬치. 껍질 쪽부터 천천히 굽습니다.</span></li><li><b>닭 완자 꼬치</b><span class="p">8,000원</span><span class="d">두 꼬치. 연골을 다져 넣어 오도독합니다.</span></li></ul></div><div><h3>상에 올리는 것</h3><ul><li data-n=2><b>회 모둠</b><span class="p">29,000원</span><span class="d">연어와 도미. 그날 들어온 만큼만 썹니다.</span></li><li data-n=3><b>어묵 냄비</b><span class="p">16,000원</span><span class="d">무, 달걀, 어묵, 곤약. 국물은 더 드립니다.</span></li><li data-n=4><b>달걀말이</b><span class="p">11,000원</span><span class="d">맛국물을 넣어 촉촉합니다. 주문하면 10분 걸립니다.</span></li><li><b>가지구이</b><span class="p">9,000원</span><span class="d">껍질을 벗겨 생강 간장을 얹습니다.</span></li></ul></div><div><h3>마무리</h3><ul><li><b>구운 주먹밥</b><span class="p">4,500원</span><span class="d">간장을 발라 겉만 바삭하게 굽습니다.</span></li><li><b>찬 메밀국수</b><span class="p">9,500원</span><span class="d">면은 국산 메밀 반, 밀가루 반입니다.</span></li></ul></div><div><h3>마실 것</h3><ul><li><b>준마이 한 잔</b><span class="p">8,000원</span><span class="d">120mL. 차게 또는 따뜻하게 드립니다.</span></li><li><b>생맥주</b><span class="p">7,000원</span><span class="d">400mL.</span></li><li><b>유자 탄산수</b><span class="p">5,000원</span><span class="d">술이 들어 있지 않습니다.</span></li></ul></div></div>
+<p class="adult"><b>19세 미만에게는 술을 팔지 않습니다.</b> 신분증을 여쭐 수 있습니다. 운전하시는 분께는 술이 들어 있지 않은 것을 드립니다.</p></div></section>
+
+<!-- 재료: 음식을 바꾸면 이 표와 원산지도 함께 고치세요. -->
+<section class="w stuff"><div><h2>못 드시는 것이 있나요</h2><p>표시가 있으면 그 재료가 들어갑니다. 꼬치는 소금으로 고르시면 밀과 콩을 뺄 수 있습니다. 같은 부엌에서 새우와 게도 다룹니다.</p><dl><div><dt>닭고기, 달걀, 쌀</dt><dd>국내산</dd></div><div><dt>연어</dt><dd>노르웨이산</dd></div><div><dt>도미</dt><dd>국내산 양식</dd></div><div><dt>메밀</dt><dd>국내산</dd></div></dl></div><div class="scroll" tabindex="0" role="region" aria-label="음식별 재료 표"><table><thead><tr><th scope="col">음식</th><th scope="col">닭고기</th><th scope="col">달걀</th><th scope="col">생선</th><th scope="col">밀</th><th scope="col">콩</th><th scope="col">메밀</th></tr></thead><tbody><tr><th scope="row">꼬치 모둠</th><td><i><span>들어감</span></i></td><td></td><td></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td></td></tr><tr><th scope="row">닭 완자 꼬치</th><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td></td></tr><tr><th scope="row">회 모둠</th><td></td><td></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td></td></tr><tr><th scope="row">어묵 냄비</th><td></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td></td></tr><tr><th scope="row">달걀말이</th><td></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td></td></tr><tr><th scope="row">가지구이</th><td></td><td></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td></td></tr><tr><th scope="row">구운 주먹밥</th><td></td><td></td><td></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td></td></tr><tr><th scope="row">찬 메밀국수</th><td></td><td></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td><td><i><span>들어감</span></i></td></tr></tbody></table></div></section>
+
+<section class="w faq"><h2>자주 묻는 것</h2><div>
+  <details><summary>예약 없이 가도 되나요?</summary><p>다찌석 여덟 자리 가운데 네 자리는 예약을 받지 않고 비워 둡니다. 오신 차례대로 앉으시면 됩니다.</p></details>
+  <details><summary>아이와 함께 가도 되나요?</summary><p>밤 9시까지는 보호자와 함께 다다미방에 앉으실 수 있습니다. 아이에게는 술을 드리지 않습니다.</p></details>
+  <details><summary>차를 가져가도 되나요?</summary><p>골목이 좁아 차가 들어오지 못합니다. 큰길 공영주차장에서 걸어서 4분입니다. 술을 드실 분은 차를 두고 오세요.</p></details>
+  <details><summary>술을 가져가서 마셔도 되나요?</summary><p>한 병에 15,000원을 받고 잔을 내드립니다. 예약하실 때 적어 주세요.</p></details>
+</div></section>
+
+<!-- 소식: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. details 한 덩어리가 글 하나입니다. -->
+<section class="news" id="news"><div class="w two"><h2>소식</h2><div>
+  <details><summary>1월 1일은 쉽니다<span>12월 21일</span></summary><p>12월 31일은 밤 11시에 닫습니다. 1월 2일 토요일 오후 5시에 다시 엽니다.</p></details>
+  <details><summary>겨울에는 평상에 담요를 냅니다<span>12월 3일</span></summary><p>벚나무 아래 자리에 난로와 담요를 두었습니다. 비나 눈이 오면 안쪽 자리로 옮겨 드립니다.</p></details>
+</div></div></section>
+
+<!-- 문의: 보내는 일은 contact.php 가 합니다. -->
+<section class="ask" id="ask"><div class="w">
+  <div><h2>자리 예약</h2><p>고르신 자리와 안주가 양식에 적힙니다. 빈자리를 확인하고 오후 3시부터 5시 사이에 전화드립니다.</p><p>예약 시간에서 20분이 지나면 다른 분께 자리를 드립니다.</p></div>
+  <div>
+    <form id="form" method="post" action="contact.php">
+      <label class="wide">이름<input name="name" maxlength="40" autocomplete="name" required></label>
+      <label>전화번호<input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" required></label>
+      <label>메일 주소 (메일로 답을 받을 때만)<input type="email" name="email" maxlength="100" autocomplete="email" inputmode="email"></label>
+      <label class="wide">무엇을 도와드릴까요?<select name="kind"><option>자리 예약</option><option>단체 예약</option><option>그 밖의 문의</option></select></label>
+      <label class="wide">내용<textarea name="message" maxlength="3000" placeholder="날짜와 시간, 인원을 적어 주세요" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="token">
+      <!-- 받는 항목, 이유, 보관 기간은 동의를 받을 때 꼭 알려야 하는 내용입니다. 기간은 실제에 맞게 고치세요. -->
+      <label class="agree wide"><input type="checkbox" name="agree" value="1" required><span>답변을 위해 이름, 전화번호, 메일 주소(적은 경우), 문의 내용을 받고 답변 뒤 3개월 안에 지우는 데 동의합니다.</span></label>
+      <p class="say bad wide" id="say" role="alert" hidden></p>
+      <button class="b wide" type="submit">보내기</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>문의가 접수됐습니다.<br>문의 번호는 <span id="number"></span>번입니다.</h3><p>적어주신 전화번호나 메일로 답을 드립니다. 답이 없으면 이 번호를 전화로 알려주세요.</p><button class="b" id="again" type="button">다른 문의 쓰기</button></div>
+  </div>
+</div></section>
+<footer><div class="w"><p>지나친 음주는 건강을 해칩니다. 임신 중 음주는 태아에게 해롭고, 음주운전은 목숨을 빼앗습니다.</p><p>늦은등은 홈페이지 예시를 위한 가상의 가게입니다. 가격과 원산지도 예시입니다. 음식 사진 출처는 README에 있습니다.</p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
